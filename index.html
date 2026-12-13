@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dragonfyre: Guerra das Casas — Convocação Oficial</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (Medieval Épico), Silkscreen (Pixel/Minecraft), Crimson Pro (Pergaminho) e Inter (UI/Steam) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --leather-dark: #261206;
+      --leather-mid: #47220d;
+      --gold-light: #fef08a;
+      --gold-mid: #eab308;
+      --gold-dark: #a16207;
+      --parchment-light: #f6ecd3;
+      --parchment-mid: #efe0bc;
+      --parchment-edge: #dfc896;
+      --ink-dark: #291a0d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(217, 119, 6, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(180, 83, 9, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 45%, #1d120b 0%, #0b0603 100%);
+      color: #f3e8d2;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-pixel { font-family: 'Silkscreen', monospace; }
+    .font-medieval { font-family: 'Cinzel', serif; }
+    .font-parchment { font-family: 'Crimson Pro', serif; }
+    .font-ui { font-family: 'Inter', sans-serif; }
+
+    /* Canvas de partículas douradas */
+    #ember-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Capa fechada em couro escuro e ouro */
+    .leather-cover {
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255, 215, 128, 0.1), transparent 50%),
+        linear-gradient(145deg, #4b2410 0%, #2d1407 55%, #1b0b03 100%);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 3px #170902,
+        inset 0 0 0 6px #b45309,
+        inset 0 0 0 10px #271105,
+        inset 0 0 45px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Moldura do Livro Aberto (Página Única Ampla) */
+    .mc-book-frame {
+      background: linear-gradient(180deg, #4d2611 0%, #2d1407 100%);
+      border: 4px solid #160902;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.85),
+        0 0 0 2px #92400e,
+        inset 0 0 0 3px #ca8a04;
+      position: relative;
+    }
+
+    /* Pergaminho espaçoso e confortável para leitura */
+    .mc-single-page {
+      background:
+        radial-gradient(circle at 50% 40%, #faf2df 0%, #f6ecd3 55%, #efe0bc 100%);
+      color: var(--ink-dark);
+      position: relative;
+      border: 2px solid #c9b07e;
+      box-shadow:
+        inset 0 0 32px rgba(120, 74, 24, 0.16),
+        inset 0 0 0 1px rgba(255, 248, 225, 0.8);
+    }
+
+    /* Cantoneiras douradas em estilo pixel/medieval */
+    .pixel-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .pixel-corner-tl {
+      top: 8px; left: 8px;
+      border-top: 3px solid #b45309;
+      border-left: 3px solid #b45309;
+      box-shadow: inset 3px 3px 0 #fde047;
+    }
+    .pixel-corner-tr {
+      top: 8px; right: 8px;
+      border-top: 3px solid #b45309;
+      border-right: 3px solid #b45309;
+      box-shadow: inset -3px 3px 0 #fde047;
+    }
+    .pixel-corner-bl {
+      bottom: 8px; left: 8px;
+      border-bottom: 3px solid #b45309;
+      border-left: 3px solid #b45309;
+      box-shadow: inset 3px -3px 0 #fde047;
+    }
+    .pixel-corner-br {
+      bottom: 8px; right: 8px;
+      border-bottom: 3px solid #b45309;
+      border-right: 3px solid #b45309;
+      box-shadow: inset -3px -3px 0 #fde047;
+    }
+
+    /* Botão dourado estilo Minecraft */
+    .mc-gold-btn {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 48%, #ca8a04 100%);
+      color: #291605;
+      border: 3px solid #422006;
+      box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.65),
+        inset -2px -2px 0 rgba(120, 53, 15, 0.55),
+        0 4px 0 #1c0f04;
+      transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.1s ease;
+    }
+    .mc-gold-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .mc-gold-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: inset 2px 2px 0 rgba(120, 53, 15, 0.4), 0 1px 0 #1c0f04;
+    }
+    .mc-gold-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Botão de seta de navegação */
+    .mc-arrow-btn {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 55%, #b45309 100%);
+      color: #261206;
+      border: 3px solid #3f1d06;
+      box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.55),
+        inset -2px -2px 0 rgba(92, 41, 8, 0.45),
+        0 4px 10px rgba(0, 0, 0, 0.45);
+      transition: all 0.15s ease;
+    }
+    .mc-arrow-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: scale(1.04);
+    }
+    .mc-arrow-btn:disabled {
+      background: linear-gradient(180deg, #78716c 0%, #57534e 100%);
+      color: #d6d3d1;
+      border-color: #292524;
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Selo de cera pulsante */
+    @keyframes waxPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.65), 0 8px 22px rgba(0, 0, 0, 0.65);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 26px 6px rgba(234, 179, 8, 0.45), 0 12px 28px rgba(0, 0, 0, 0.75);
+        transform: scale(1.03);
+      }
+    }
+    .wax-seal-pulse { animation: waxPulse 2.4s infinite ease-in-out; }
+
+    /* Animação suave ao trocar de página */
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-animate { animation: pageReveal 0.25s ease-out; }
+
+    /* Bloco estilo Steam para Requisitos de Sistema */
+    .steam-card {
+      background: linear-gradient(180deg, #1b2838 0%, #16202d 100%);
+      color: #c6d4df;
+      border: 2px solid #ca8a04;
+      box-shadow: inset 0 0 0 1px rgba(102, 192, 244, 0.2), 0 10px 24px rgba(0, 0, 0, 0.32);
+    }
+    .steam-divider {
+      height: 1px;
+      background: linear-gradient(90deg, #66c0f4 0%, rgba(102, 192, 244, 0.15) 100%);
+    }
+
+    /* Scrollbar discreta */
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(161, 98, 7, 0.1); border-radius: 4px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(161, 98, 7, 0.45); border-radius: 4px; }
+  </style>
+</head>
+<body class="relative flex flex-col min-h-screen selection:bg-amber-300 selection:text-amber-950">
+
+  <!-- Canvas de Partículas Douradas -->
+  <canvas id="ember-canvas"></canvas>
+
+  <!-- Barra Superior Discreta (Capa, Som e Registro Geral com Cadeado) -->
+  <header class="relative z-20 w-full max-w-4xl mx-auto px-4 pt-3 pb-1 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <button id="btn-back-cover" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900/85 hover:bg-stone-800 border border-amber-700/60 text-amber-200 text-xs font-pixel transition cursor-pointer">
+        <span>&#9664;</span> CAPA
+      </button>
+      <button id="btn-mute" type="button" title="Ativar/Silenciar efeitos sonoros" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900/85 hover:bg-stone-800 border border-amber-700/60 text-amber-200 text-xs font-ui transition cursor-pointer">
+        <span id="mute-icon">&#128266;</span>
+        <span id="mute-label" class="hidden sm:inline">Som: Ligado</span>
+      </button>
+    </div>
+
+    <button id="btn-open-admin" type="button" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-950/90 to-stone-900/90 hover:from-amber-900 hover:to-stone-800 border border-amber-500/75 text-amber-300 text-xs sm:text-sm font-pixel shadow-lg transition cursor-pointer">
+      <!-- Ícone Cadeado SVG -->
+      <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm3 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+      </svg>
+      <span>Registro Geral</span>
+      <span id="admin-badge-count" class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[10px]">0</span>
+    </button>
+  </header>
+
+  <!-- Área Principal Centralizada -->
+  <main class="relative z-10 flex-1 flex items-center justify-center w-full px-3 sm:px-6 py-4">
+
+    <!-- ==================== TELA 1: CAPA FECHADA ==================== -->
+    <section id="closed-book-view" class="w-full max-w-md mx-auto page-animate">
+      <div class="leather-cover rounded-2xl p-7 sm:p-9 text-center relative overflow-hidden">
+        <!-- Cantoneiras douradas da capa -->
+        <div class="absolute top-3.5 left-3.5 w-8 h-8 border-t-4 border-l-4 border-amber-400 rounded-tl-sm"></div>
+        <div class="absolute top-3.5 right-3.5 w-8 h-8 border-t-4 border-r-4 border-amber-400 rounded-tr-sm"></div>
+        <div class="absolute bottom-3.5 left-3.5 w-8 h-8 border-b-4 border-l-4 border-amber-400 rounded-bl-sm"></div>
+        <div class="absolute bottom-3.5 right-3.5 w-8 h-8 border-b-4 border-r-4 border-amber-400 rounded-br-sm"></div>
+
+        <p class="font-pixel text-[11px] tracking-widest text-amber-400/90 uppercase mb-5">
+          &#9876; Convocação Oficial &#9876;
+        </p>
+
+        <!-- Brasão de Dragão Dourado (SVG) -->
+        <div class="w-28 h-28 mx-auto mb-5 rounded-full bg-gradient-to-b from-amber-950 to-stone-950 border-2 border-amber-400/85 flex items-center justify-center shadow-[0_0_32px_rgba(234,179,8,0.3)]">
+          <svg class="w-18 h-18 text-amber-400 drop-shadow-[0_2px_8px_rgba(234,179,8,0.65)]" width="70" height="70" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M32 6L24 14l4 3-7 8 5 2-8 11 7-1-4 9 11-5 11 5-4-9 7 1-8-11 5-2-7-8 4-3-8-8zm0 11l4 5-4 4-4-4 4-5zm0 13c4.4 0 8 3.6 8 8 0 3.2-1.9 6-4.7 7.3L32 54l-3.3-8.7C25.9 44 24 41.2 24 38c0-4.4 3.6-8 8-8z"/>
+          </svg>
+        </div>
+
+        <h1 class="font-medieval text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 tracking-wide leading-tight">
+          DRAGONFYRE
+        </h1>
+        <p class="font-pixel text-xs sm:text-sm text-amber-300 tracking-wider mt-1.5">
+          GUERRA DAS CASAS • TEMPORADA 1
+        </p>
+
+        <div class="w-36 h-0.5 mx-auto my-4 bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
+
+        <p class="font-parchment text-lg text-amber-100/90 italic mb-7 leading-relaxed">
+          “As casas se erguem, alianças são forjadas no fogo e apenas uma coroa sobreviverá às chamas.”
+        </p>
+
+        <button id="btn-open-book" type="button" class="wax-seal-pulse inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-gradient-to-b from-red-700 via-red-800 to-red-950 border-2 border-amber-400 text-amber-100 font-pixel text-xs sm:text-sm tracking-wider cursor-pointer transition hover:brightness-110">
+          <span class="w-7 h-7 rounded-full bg-amber-400/20 border border-amber-300 flex items-center justify-center text-amber-300 text-base">
+            &#128220;
+          </span>
+          <span>ABRIR CONVOCAÇÃO</span>
+        </button>
+
+        <p class="text-[11px] text-amber-200/60 font-ui mt-5">
+          Cisco's Fantasy Medieval RPG [Dragonfyre] • Minecraft Java 1.20.1
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TELA 2: LIVRO ABERTO (PÁGINA ÚNICA AMPLA) ==================== -->
+    <section id="open-book-view" class="hidden w-full max-w-[920px] mx-auto">
+      <div class="flex items-center justify-center gap-3">
+
+        <!-- Seta Lateral Esquerda (Desktop) -->
+        <button id="btn-prev-side" type="button" aria-label="Página anterior" class="hidden md:flex mc-arrow-btn w-12 h-16 rounded-xl items-center justify-center font-pixel text-xl shrink-0 cursor-pointer">
+          &#9664;
+        </button>
+
+        <!-- Tomo Real (Página Única ~820px) -->
+        <div class="mc-book-frame rounded-2xl p-2.5 sm:p-3.5 w-full max-w-[820px]">
+          <div class="mc-single-page rounded-xl p-5 sm:p-9 min-h-[560px] flex flex-col justify-between">
+            <!-- Cantoneiras Douradas -->
+            <div class="pixel-corner pixel-corner-tl"></div>
+            <div class="pixel-corner pixel-corner-tr"></div>
+            <div class="pixel-corner pixel-corner-bl"></div>
+            <div class="pixel-corner pixel-corner-br"></div>
+
+            <!-- Cabeçalho da Página: Indicador + Pontos Clicáveis -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pb-3 mb-5 border-b-2 border-amber-800/25">
+              <span id="page-counter-label" class="font-pixel text-xs text-amber-900/80">
+                Página 1 de 6
+              </span>
+
+              <!-- Pontos de navegação rápida -->
+              <div id="page-dots" class="flex items-center gap-2">
+                <button type="button" data-jump="1" title="1. O Chamado das Casas" class="page-dot w-3 h-3 rounded-full transition cursor-pointer"></button>
+                <button type="button" data-jump="2" title="2. O Mundo de Dragonfyre" class="page-dot w-3 h-3 rounded-full transition cursor-pointer"></button>
+                <button type="button" data-jump="3" title="3. A Crônica das 4 Semanas" class="page-dot w-3 h-3 rounded-full transition cursor-pointer"></button>
+                <button type="button" data-jump="4" title="4. Requisitos de Sistema" class="page-dot w-3 h-3 rounded-full transition cursor-pointer"></button>
+                <button type="button" data-jump="5" title="5. O Tributo Real" class="page-dot w-3 h-3 rounded-full transition cursor-pointer"></button>
+                <button type="button" data-jump="6" title="6. O Juramento Real" class="page-dot w-3 h-3 rounded-full transition cursor-pointer"></button>
+              </div>
+            </div>
+
+            <!-- ==================== CONTEÚDO DAS 6 PÁGINAS ==================== -->
+            <div class="flex-1 flex flex-col justify-center">
+
+              <!-- PÁGINA 1: O CHAMADO DAS CASAS -->
+              <article data-page="1" class="book-page space-y-5">
+                <div class="text-center">
+                  <p class="font-pixel text-[10px] text-amber-800 uppercase tracking-widest mb-1">Temporada 1 • Convite Oficial</p>
+                  <h2 class="font-medieval text-2xl sm:text-3xl font-extrabold text-amber-950">
+                    &#9876; O Chamado das Casas
+                  </h2>
+                </div>
+
+                <div class="font-parchment text-lg sm:text-[19px] leading-relaxed text-stone-900 space-y-3.5 max-w-2xl mx-auto">
+                  <p>
+                    <span class="float-left font-medieval text-5xl font-bold text-amber-800 mr-2.5 leading-none mt-1">B</span>
+                    em-vindo à convocação oficial de <strong>Dragonfyre: Guerra das Casas</strong> — nosso servidor privado de RPG medieval no Minecraft (PC), criado para transformar a jogatina entre amigos em uma temporada épica de estratégia, exploração e guerra.
+                  </p>
+                  <p>
+                    O servidor funcionará no formato de <strong>Clãs e Casas Rivais</strong>, inspirado na política de <em>Game of Thrones</em>: funde a sua própria Casa (ou junte-se a uma), forme alianças secretas, negocie recursos raros, contrate mercenários, planeje traições no momento certo e lidere cercos memoráveis pela supremacia do mapa.
+                  </p>
+                </div>
+
+                <!-- Badges Dourados -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <div class="flex items-center gap-3 p-3.5 rounded-xl bg-amber-900/10 border border-amber-800/35">
+                    <span class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-400 to-amber-700 text-amber-950 flex items-center justify-center text-lg shrink-0 shadow">&#9889;</span>
+                    <div>
+                      <div class="font-pixel text-[11px] text-amber-950">SERVIDOR 24/7 NO BRASIL</div>
+                      <p class="text-xs text-stone-800 font-ui">Hospedagem dedicada com ping baixo e online o dia inteiro.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 p-3.5 rounded-xl bg-amber-900/10 border border-amber-800/35">
+                    <span class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-400 to-amber-700 text-amber-950 flex items-center justify-center text-lg shrink-0 shadow">&#9203;</span>
+                    <div>
+                      <div class="font-pixel text-[11px] text-amber-950">TEMPORADA DE 1 MÊS</div>
+                      <p class="text-xs text-stone-800 font-ui">4 Atos organizados com começo, meio e grande batalha final.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 p-3.5 rounded-xl bg-amber-900/10 border border-amber-800/35">
+                    <span class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-400 to-amber-700 text-amber-950 flex items-center justify-center text-lg shrink-0 shadow">&#127757;</span>
+                    <div>
+                      <div class="font-pixel text-[11px] text-amber-950">MUNDO 100% ZERADO</div>
+                      <p class="text-xs text-stone-800 font-ui">Todos começam em pé de igualdade no Dia 1 da temporada.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 p-3.5 rounded-xl bg-amber-900/10 border border-amber-800/35">
+                    <span class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-400 to-amber-700 text-amber-950 flex items-center justify-center text-lg shrink-0 shadow">&#128737;</span>
+                    <div>
+                      <div class="font-pixel text-[11px] text-amber-950">VAGAS ABERTAS P/ CONVIDADOS</div>
+                      <p class="text-xs text-stone-800 font-ui">Exclusivo para amigos convidados que jogam no PC (Java).</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PÁGINA 2: O MUNDO DE DRAGONFYRE -->
+              <article data-page="2" class="book-page hidden space-y-5">
+                <div class="text-center">
+                  <p class="font-pixel text-[10px] text-amber-800 uppercase tracking-widest mb-1">Forge 1.20.1 • Fantasia Medieval</p>
+                  <h2 class="font-medieval text-2xl sm:text-3xl font-extrabold text-amber-950">
+                    &#128293; O Mundo de Dragonfyre
+                  </h2>
+                  <p class="font-ui text-xs sm:text-sm text-stone-700 mt-1">
+                    Modpack oficial: <strong>Cisco's Fantasy Medieval RPG [Dragonfyre]</strong>
+                  </p>
+                </div>
+
+                <!-- Grid 2x2 Espaçoso -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-xl bg-amber-900/10 border border-amber-800/30 space-y-2">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-amber-700 text-amber-950 flex items-center justify-center shadow shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 8l6 .9-4.5 4.3 1.1 6.2L12 16.5 6.4 19.4l1.1-6.2L3 8.9 9 8l3-6z"/></svg>
+                      </span>
+                      <h3 class="font-medieval text-base font-bold text-amber-950">Classes, Origens &amp; Habilidades</h3>
+                    </div>
+                    <p class="font-parchment text-base text-stone-800 leading-snug">
+                      Escolha sua raça e classe única, evoluindo árvores de talentos profundas que transformam completamente seu papel na guerra — de assassinos ágeis e tanques a magos arcanos.
+                    </p>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-amber-900/10 border border-amber-800/30 space-y-2">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-amber-700 text-amber-950 flex items-center justify-center shadow shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3l-6 2-9 9-3 1 1 3-2 2 2 2 2-2 3 1 1-3 9-9 2-6z"/></svg>
+                      </span>
+                      <h3 class="font-medieval text-base font-bold text-amber-950">Combate, Magia &amp; Forja Lendária</h3>
+                    </div>
+                    <p class="font-parchment text-base text-stone-800 leading-snug">
+                      Armas com habilidades especiais, feitiços devastadores e refinamento avançado com raridades e encantamentos épicos para montar builds lendárias.
+                    </p>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-amber-900/10 border border-amber-800/30 space-y-2">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-amber-700 text-amber-950 flex items-center justify-center shadow shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M2 22V9l4-2v4h3V5l3-2 3 2v6h3V7l4 2v13h-7v-5h-6v5H2z"/></svg>
+                      </span>
+                      <h3 class="font-medieval text-base font-bold text-amber-950">Reinos &amp; Colônias Vivas</h3>
+                    </div>
+                    <p class="font-parchment text-base text-stone-800 leading-snug">
+                      Construa e expanda sua capital medieval com cidadãos, trabalhadores e guardas através do <strong>MineColonies</strong>, fortalecendo as muralhas da sua Casa.
+                    </p>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-amber-900/10 border border-amber-800/30 space-y-2">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-amber-700 text-amber-950 flex items-center justify-center shadow shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7 2 3 6 3 11c0 4 2.5 7.4 6 8.6V22h6v-2.4c3.5-1.2 6-4.6 6-8.6 0-5-4-9-9-9zm-3 9a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm6 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>
+                      </span>
+                      <h3 class="font-medieval text-base font-bold text-amber-950">Bosses, Quests &amp; Dimensões</h3>
+                    </div>
+                    <p class="font-parchment text-base text-stone-800 leading-snug">
+                      Mais de <strong>300 quests</strong> com progressão guiada, dungeons desafiadoras, chefes colossais e novas dimensões totalmente reformuladas para explorar.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PÁGINA 3: A CRÔNICA DAS 4 SEMANAS -->
+              <article data-page="3" class="book-page hidden space-y-4">
+                <div class="text-center">
+                  <p class="font-pixel text-[10px] text-amber-800 uppercase tracking-widest mb-1">Ritmo da Temporada • 4 Atos</p>
+                  <h2 class="font-medieval text-2xl sm:text-3xl font-extrabold text-amber-950">
+                    &#128220; A Crônica das 4 Semanas
+                  </h2>
+                </div>
+
+                <!-- Linha do Tempo dos 4 Atos -->
+                <div class="space-y-2.5 font-ui text-xs sm:text-sm">
+                  <div class="p-3 rounded-xl bg-amber-900/10 border-l-4 border-emerald-700">
+                    <div class="font-medieval font-bold text-amber-950">Semana 1 — Era da Fundação</div>
+                    <p class="text-stone-800 mt-0.5">Trégua absoluta. Escolha seu território, funde sua Casa, monte sua build e evolua sem ataques.</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-amber-900/10 border-l-4 border-amber-600">
+                    <div class="font-medieval font-bold text-amber-950">Semana 2 — Era das Relíquias e Fronteiras</div>
+                    <p class="text-stone-800 mt-0.5">Capitais continuam protegidas; fora das muralhas o mapa vira zona de risco com PvP aberto, disputa por bosses e Mural de Recompensas.</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-amber-900/10 border-l-4 border-orange-700">
+                    <div class="font-medieval font-bold text-amber-950">Semana 3 — Era dos Cercos</div>
+                    <p class="text-stone-800 mt-0.5">Guerras oficiais com hora marcada (<strong>dia e horário a definir em votação com todos os guerreiros confirmados</strong>). Declaração com 48h de antecedência para disputar estandartes, relíquias e tributos.</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-amber-900/10 border-l-4 border-red-800">
+                    <div class="font-medieval font-bold text-amber-950">Semana 4 — A Batalha da Coroa</div>
+                    <p class="text-stone-800 mt-0.5">Grande evento final de encerramento da temporada pela supremacia absoluta do servidor.</p>
+                  </div>
+                </div>
+
+                <!-- As 3 Leis de Ouro -->
+                <div class="p-4 rounded-xl bg-gradient-to-br from-amber-200/80 to-amber-100/80 border-2 border-amber-700/60 shadow-inner">
+                  <h3 class="font-pixel text-xs text-amber-950 mb-2">&#9878; AS 3 LEIS DE OURO</h3>
+                  <ul class="text-xs sm:text-sm font-ui text-stone-900 space-y-1.5 list-disc list-inside">
+                    <li><strong>Zero Griefing Offline:</strong> proibido invadir ou destruir bases sem defensores online.</li>
+                    <li><strong>Saque Justo:</strong> fora de cercos oficiais, o equipamento principal não é perdido definitivamente.</li>
+                    <li><strong>Mundo Zerado:</strong> todos começam do zero absoluto para uma disputa justa.</li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- PÁGINA 4: REQUISITOS DE SISTEMA (ESTILO STEAM) -->
+              <article data-page="4" class="book-page hidden space-y-4">
+                <div class="text-center">
+                  <p class="font-pixel text-[10px] text-amber-800 uppercase tracking-widest mb-1">Verifique seu PC antes de jurar</p>
+                  <h2 class="font-medieval text-2xl sm:text-3xl font-extrabold text-amber-950">
+                    &#128187; Requisitos de Sistema
+                  </h2>
+                </div>
+
+                <!-- Card Estilo Steam -->
+                <div class="steam-card rounded-xl p-4 sm:p-5 font-ui text-xs leading-relaxed">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-sm font-semibold tracking-wide text-white uppercase">Requisitos de sistema</span>
+                    <span class="text-[10px] text-[#66c0f4] font-pixel">PC • MINECRAFT JAVA 1.20.1</span>
+                  </div>
+                  <div class="steam-divider mb-4"></div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- MÍNIMOS -->
+                    <div class="space-y-1.5">
+                      <div class="text-xs font-bold text-[#66c0f4] uppercase tracking-wider">MÍNIMOS:</div>
+                      <p><span class="text-slate-400 font-semibold">Arquitetura:</span> Processador e SO de 64 bits</p>
+                      <p><span class="text-slate-400 font-semibold">SO:</span> Windows 10 / 11 (64 bits) ou Linux</p>
+                      <p><span class="text-slate-400 font-semibold">Processador:</span> Intel Core i5-8400 / AMD Ryzen 5 2600</p>
+                      <p><span class="text-slate-400 font-semibold">Memória:</span> <strong class="text-amber-300">12 GB de RAM</strong> (mín. 6–8 GB alocados no jogo)</p>
+                      <p><span class="text-slate-400 font-semibold">Placa de Vídeo:</span> GTX 1050 Ti / RX 570 ou vídeo integrado moderno (Vega 8 / Iris Xe / Radeon 760M)</p>
+                      <p><span class="text-slate-400 font-semibold">Java / Gráficos:</span> Java 17 (64 bits) • OpenGL 4.6</p>
+                      <p><span class="text-slate-400 font-semibold">Rede:</span> Banda larga estável</p>
+                      <p><span class="text-slate-400 font-semibold">Armazenamento:</span> 10 GB disponíveis (SSD recomendado)</p>
+                    </div>
+
+                    <!-- RECOMENDADOS -->
+                    <div class="space-y-1.5 md:border-l md:border-slate-700/80 md:pl-5">
+                      <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">RECOMENDADOS:</div>
+                      <p><span class="text-slate-400 font-semibold">Arquitetura:</span> Processador e SO de 64 bits</p>
+                      <p><span class="text-slate-400 font-semibold">SO:</span> Windows 10 / 11 (64 bits) ou Linux</p>
+                      <p><span class="text-slate-400 font-semibold">Processador:</span> Intel Core i5-12400F / AMD Ryzen 5 5600 ou superior</p>
+                      <p><span class="text-slate-400 font-semibold">Memória:</span> <strong class="text-emerald-300">16 GB de RAM ou mais</strong> (8–10 GB alocados no jogo)</p>
+                      <p><span class="text-slate-400 font-semibold">Placa de Vídeo:</span> GTX 1660 / RTX 2060 / RX 5600 XT <span class="text-slate-400">(RTX 3060+ para Shaders)</span></p>
+                      <p><span class="text-slate-400 font-semibold">Java / Gráficos:</span> Java 17 (64 bits) • OpenGL 4.6</p>
+                      <p><span class="text-slate-400 font-semibold">Rede:</span> Banda larga (cabo recomendado)</p>
+                      <p><span class="text-slate-400 font-semibold">Armazenamento:</span> 15 GB em SSD NVMe</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Aviso 8 GB RAM -->
+                <div class="p-3.5 rounded-xl bg-amber-500/20 border border-amber-700/60 flex items-start gap-2.5">
+                  <span class="text-amber-900 text-base leading-none mt-0.5">&#9888;</span>
+                  <p class="text-xs sm:text-sm font-ui text-amber-950 leading-snug">
+                    <strong>Aviso importante sobre RAM:</strong> PCs com <strong>8 GB de RAM totais</strong> podem sofrer travamentos ou fechamentos inesperados — será necessário fechar navegador e outros aplicativos pesados em segundo plano.
+                  </p>
+                </div>
+              </article>
+
+              <!-- PÁGINA 5: O TRIBUTO REAL -->
+              <article data-page="5" class="book-page hidden space-y-5">
+                <div class="text-center">
+                  <p class="font-pixel text-[10px] text-amber-800 uppercase tracking-widest mb-1">Custeio do Servidor Dedicado</p>
+                  <h2 class="font-medieval text-2xl sm:text-3xl font-extrabold text-amber-950">
+                    &#128081; O Tributo Real
+                  </h2>
+                </div>
+
+                <!-- Card de Valor -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-950 to-stone-900 text-amber-100 border-2 border-amber-500/80 shadow-lg text-center max-w-xl mx-auto">
+                  <div class="font-pixel text-[11px] text-amber-400 uppercase tracking-widest">Taxa Única de Entrada (Temporada de 1 Mês)</div>
+                  <div class="font-medieval text-4xl sm:text-5xl font-extrabold text-amber-300 my-2">R$ 15,00</div>
+                  <p class="text-xs sm:text-sm font-ui text-amber-100/85 leading-relaxed">
+                    Valor simbólico por guerreiro, <strong>100% revertido</strong> para bancar o servidor dedicado 24/7 no Brasil com hardware de ponta para rodarmos o Dragonfyre sem lag durante todo o mês.
+                  </p>
+                </div>
+
+                <!-- Contador Dinâmico Sem Limite -->
+                <div class="max-w-xl mx-auto p-4 rounded-xl bg-amber-900/10 border border-amber-800/35 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-full bg-gradient-to-b from-amber-400 to-amber-700 text-amber-950 flex items-center justify-center text-lg shadow">&#128737;</span>
+                    <div>
+                      <div class="font-pixel text-xs text-amber-950">GUERREIROS CONFIRMADOS</div>
+                      <div class="text-xs text-stone-700 font-ui">Inscrições abertas para convidados</div>
+                    </div>
+                  </div>
+                  <div id="live-confirmed-count" class="font-medieval text-3xl font-extrabold text-amber-900 px-4 py-1 rounded-lg bg-amber-200/70 border border-amber-700/40">
+                    0
+                  </div>
+                </div>
+
+                <!-- Bloco Opcional de Chave Pix -->
+                <div id="pix-container" class="max-w-xl mx-auto p-4 rounded-xl bg-amber-100/70 border border-amber-700/40 text-center text-xs sm:text-sm font-ui text-amber-950">
+                  <!-- Preenchido via JS conforme CONFIG.CHAVE_PIX -->
+                </div>
+
+                <!-- Botão CTA Direto para a Página 6 -->
+                <div class="text-center pt-1">
+                  <button id="btn-go-oath" type="button" class="mc-gold-btn inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-pixel text-xs sm:text-sm tracking-wide cursor-pointer">
+                    <span>PROSSEGUIR PARA O JURAMENTO</span>
+                    <span>&#10132;</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- PÁGINA 6: O JURAMENTO REAL (FORMULÁRIO) -->
+              <article data-page="6" class="book-page hidden space-y-4">
+                <div class="text-center">
+                  <p class="font-pixel text-[10px] text-amber-800 uppercase tracking-widest mb-1">Confirmação Oficial</p>
+                  <h2 class="font-medieval text-2xl sm:text-3xl font-extrabold text-amber-950">
+                    &#9997; O Juramento Real
+                  </h2>
+                </div>
+
+                <!-- Formulário de Confirmação -->
+                <form id="oath-form" class="space-y-3.5 font-ui text-sm max-w-2xl mx-auto">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label for="input-name" class="block text-xs font-bold text-amber-950 mb-1">Nome / Apelido *</label>
+                      <input id="input-name" type="text" required maxlength="45" placeholder="Ex: João"
+                        class="w-full px-3 py-2.5 rounded-lg bg-amber-50/95 border border-amber-800/40 text-stone-900 text-sm focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/40" />
+                    </div>
+                    <div>
+                      <label for="input-nick" class="block text-xs font-bold text-amber-950 mb-1">Nick no Minecraft Java *</label>
+                      <input id="input-nick" type="text" required maxlength="30" placeholder="Ex: JoaoDragon"
+                        class="w-full px-3 py-2.5 rounded-lg bg-amber-50/95 border border-amber-800/40 text-stone-900 text-sm focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/40" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label for="input-contact" class="block text-xs font-bold text-amber-950 mb-1">Discord ou WhatsApp *</label>
+                      <input id="input-contact" type="text" required maxlength="50" placeholder="Ex: @joao ou (11) 9..."
+                        class="w-full px-3 py-2.5 rounded-lg bg-amber-50/95 border border-amber-800/40 text-stone-900 text-sm focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/40" />
+                    </div>
+                    <div>
+                      <label for="input-house-pref" class="block text-xs font-bold text-amber-950 mb-1">Preferência de Casa *</label>
+                      <select id="input-house-pref" required
+                        class="w-full px-3 py-2.5 rounded-lg bg-amber-50/95 border border-amber-800/40 text-stone-900 text-sm focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/40">
+                        <option value="Quero fundar minha própria Casa">Quero fundar minha própria Casa</option>
+                        <option value="Quero entrar em uma Casa existente">Quero entrar em uma Casa existente</option>
+                        <option value="Já tenho aliados / Time fechado">Já tenho aliados / Time fechado</option>
+                        <option value="Decido depois no Discord">Decido depois no Discord</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="input-house-note" class="block text-xs font-bold text-amber-950 mb-1">Nome da Casa ou Observação <span class="text-stone-500 font-normal">(opcional)</span></label>
+                    <input id="input-house-note" type="text" maxlength="60" placeholder="Ex: Casa Valyria / Vou jogar de Mago"
+                      class="w-full px-3 py-2.5 rounded-lg bg-amber-50/95 border border-amber-800/40 text-stone-900 text-sm focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/40" />
+                  </div>
+
+                  <!-- Checkboxes Obrigatórios -->
+                  <div class="space-y-2 pt-1">
+                    <label class="flex items-start gap-2.5 cursor-pointer select-none p-2.5 rounded-lg bg-amber-900/8 hover:bg-amber-900/12 border border-amber-800/20">
+                      <input id="check-presence" type="checkbox" required class="mt-0.5 accent-amber-700 w-4 h-4 shrink-0" />
+                      <span class="text-xs sm:text-sm text-stone-900 leading-snug">
+                        Confirmo minha presença na <strong>Temporada 1 de Dragonfyre: Guerra das Casas</strong> e verifiquei os requisitos do meu PC.
+                      </span>
+                    </label>
+                    <label class="flex items-start gap-2.5 cursor-pointer select-none p-2.5 rounded-lg bg-amber-900/8 hover:bg-amber-900/12 border border-amber-800/20">
+                      <input id="check-fee" type="checkbox" required class="mt-0.5 accent-amber-700 w-4 h-4 shrink-0" />
+                      <span class="text-xs sm:text-sm text-stone-900 leading-snug">
+                        Confirmo que vou contribuir com o <strong>Tributo Real de R$ 15,00</strong> (taxa de entrada para o servidor 24/7).
+                      </span>
+                    </label>
+                  </div>
+
+                  <p id="form-error-msg" class="hidden text-red-700 font-semibold text-xs text-center"></p>
+
+                  <button id="btn-submit-oath" type="submit" class="mc-gold-btn w-full py-3.5 px-5 rounded-xl font-pixel text-xs sm:text-sm tracking-wide cursor-pointer">
+                    &#9876; SELAR JURAMENTO
+                  </button>
+                </form>
+
+                <!-- Pergaminho de Confirmação Selado (Pós-Envio) -->
+                <div id="oath-sealed-view" class="hidden max-w-xl mx-auto text-center space-y-4 py-2 page-animate">
+                  <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-b from-red-700 to-red-950 border-4 border-amber-400 flex flex-col items-center justify-center shadow-xl rotate-[-5deg]">
+                    <span class="text-2xl text-amber-300">&#9876;</span>
+                    <span class="font-pixel text-[9px] text-amber-200 leading-tight px-1">JURAMENTO SELADO!</span>
+                  </div>
+
+                  <div>
+                    <h3 class="font-medieval text-2xl font-extrabold text-amber-950">Pergaminho de Confirmação</h3>
+                    <p id="sealed-code" class="font-pixel text-xs text-amber-800 mt-1">CÓDIGO: DF-0000</p>
+                  </div>
+
+                  <div id="sealed-summary" class="text-left text-sm font-ui bg-amber-100/80 border-2 border-amber-700/50 rounded-xl p-4 space-y-1.5 text-stone-900 shadow-inner">
+                    <!-- Preenchido via JS -->
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+                    <button id="btn-copy-receipt" type="button" class="mc-gold-btn w-full sm:w-auto px-5 py-3 rounded-xl font-pixel text-xs cursor-pointer">
+                      &#128203; COPIAR COMPROVANTE P/ WHATSAPP/DISCORD
+                    </button>
+                  </div>
+
+                  <div class="flex items-center justify-center gap-4 pt-1 text-xs font-ui">
+                    <button id="btn-back-to-start" type="button" class="underline text-amber-900 hover:text-amber-700 cursor-pointer">Voltar à Página 1</button>
+                    <span class="text-amber-800/40">•</span>
+                    <button id="btn-new-oath" type="button" class="underline text-amber-900 hover:text-amber-700 cursor-pointer">Registrar outro guerreiro</button>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+
+            <!-- Barra de Navegação Inferior do Livro (Anterior / Próxima) -->
+            <div class="mt-6 pt-4 border-t-2 border-amber-800/25 flex items-center justify-between gap-3">
+              <button id="btn-prev-bottom" type="button" class="mc-arrow-btn px-4 sm:px-5 py-2.5 rounded-xl font-pixel text-xs cursor-pointer flex items-center gap-1.5">
+                <span>&#9664;</span>
+                <span>ANTERIOR</span>
+              </button>
+
+              <span id="bottom-page-title" class="hidden sm:inline font-medieval text-xs font-bold text-amber-950/75 uppercase tracking-wider text-center">
+                O Chamado das Casas
+              </span>
+
+              <button id="btn-next-bottom" type="button" class="mc-arrow-btn px-4 sm:px-5 py-2.5 rounded-xl font-pixel text-xs cursor-pointer flex items-center gap-1.5">
+                <span>PRÓXIMA</span>
+                <span>&#9654;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seta Lateral Direita (Desktop) -->
+        <button id="btn-next-side" type="button" aria-label="Próxima página" class="hidden md:flex mc-arrow-btn w-12 h-16 rounded-xl items-center justify-center font-pixel text-xl shrink-0 cursor-pointer">
+          &#9654;
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: REGISTRO GERAL (COM SENHA) ==================== -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl bg-gradient-to-b from-stone-900 to-stone-950 border-2 border-amber-500/80 shadow-2xl overflow-hidden">
+
+      <!-- Cabeçalho do Modal -->
+      <div class="px-5 py-4 bg-amber-950/60 border-b border-amber-700/50 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+          </svg>
+          <div>
+            <h2 class="font-medieval text-lg sm:text-xl font-bold text-amber-300">Registro Geral — Painel da Coroa</h2>
+            <p class="text-xs text-amber-200/70 font-ui">Acesso restrito aos organizadores</p>
+          </div>
+        </div>
+        <button id="btn-close-admin" type="button" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-amber-700/50 text-amber-200 text-xs font-pixel cursor-pointer">
+          FECHAR &#10005;
+        </button>
+      </div>
+
+      <!-- TELA DE SENHA (TRANCADO) -->
+      <div id="admin-lock-screen" class="p-6 sm:p-10 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-amber-950/80 border-2 border-amber-500/70 flex items-center justify-center text-amber-400 text-2xl">
+          &#128274;
+        </div>
+        <h3 class="font-medieval text-xl font-bold text-amber-200">Digite a Senha Real</h3>
+        <p class="text-xs text-stone-400 font-ui max-w-sm mx-auto">
+          Informe a senha definida em <code class="text-amber-300">CONFIG.SENHA_ADMIN</code> para visualizar os guerreiros confirmados e gerenciar os tributos.
+        </p>
+
+        <form id="admin-login-form" class="max-w-xs mx-auto space-y-3">
+          <input id="admin-password-input" type="password" required placeholder="Senha de acesso..."
+            class="w-full px-3.5 py-2.5 rounded-lg bg-stone-800 border border-amber-700/60 text-amber-100 text-sm text-center focus:outline-none focus:border-amber-400" />
+          <p id="admin-login-error" class="hidden text-xs text-red-400 font-semibold">Senha incorreta. Tente novamente.</p>
+          <button type="submit" class="mc-gold-btn w-full py-2.5 rounded-xl font-pixel text-xs cursor-pointer">
+            DESTRANCAR PAINEL
+          </button>
+        </form>
+      </div>
+
+      <!-- CONTEÚDO DO PAINEL (DESTRANCADO) -->
+      <div id="admin-dashboard" class="hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Aviso discreto de Modo Local (aparece apenas se APPS_SCRIPT_URL estiver vazia) -->
+        <div id="local-mode-banner" class="hidden px-5 py-2 bg-amber-900/40 border-b border-amber-700/40 text-[11px] text-amber-200 font-ui">
+          &#9888; <strong>Modo de Teste Local:</strong> os dados estão salvos apenas neste navegador (<code>localStorage</code>). Cole sua URL do Google Apps Script em <code>CONFIG.APPS_SCRIPT_URL</code> para sincronizar online.
+        </div>
+
+        <!-- Cards de Resumo (Sem limite de vagas) -->
+        <div class="p-4 sm:p-5 bg-stone-900/90 border-b border-stone-800 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl bg-stone-800/80 border border-amber-700/40 text-center">
+            <div class="text-[11px] text-stone-400 font-ui">Confirmados</div>
+            <div id="stat-total" class="font-medieval text-2xl font-bold text-amber-300">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-stone-800/80 border border-emerald-700/40 text-center">
+            <div class="text-[11px] text-stone-400 font-ui">Tributos Pagos</div>
+            <div id="stat-paid" class="font-medieval text-2xl font-bold text-emerald-400">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-stone-800/80 border border-orange-700/40 text-center">
+            <div class="text-[11px] text-stone-400 font-ui">Pendentes</div>
+            <div id="stat-pending" class="font-medieval text-2xl font-bold text-orange-300">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-stone-800/80 border border-amber-500/50 text-center">
+            <div class="text-[11px] text-stone-400 font-ui">Total Arrecadado</div>
+            <div id="stat-money" class="font-medieval text-2xl font-bold text-amber-400">R$ 0</div>
+          </div>
+        </div>
+
+        <!-- Barra de Ações -->
+        <div class="px-5 py-3 bg-stone-950/60 border-b border-stone-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-admin-refresh" type="button" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-amber-700/50 text-amber-200 text-xs font-ui font-semibold cursor-pointer">
+              &#8635; Atualizar
+            </button>
+            <button id="btn-copy-all-list" type="button" class="px-3 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-600 text-amber-50 text-xs font-ui font-semibold cursor-pointer">
+              &#128203; Copiar Lista (WhatsApp/Discord)
+            </button>
+            <button id="btn-export-csv" type="button" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-amber-700/50 text-amber-200 text-xs font-ui font-semibold cursor-pointer">
+              &#128190; Exportar CSV
+            </button>
+          </div>
+          <button id="btn-lock-admin" type="button" class="px-3 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-700/60 text-red-200 text-xs font-ui font-semibold cursor-pointer">
+            &#128274; Trancar Painel
+          </button>
+        </div>
+
+        <!-- Lista de Guerreiros -->
+        <div id="admin-list-container" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 custom-scroll">
+          <div class="text-center text-stone-400 text-sm py-8">Nenhum guerreiro registrado ainda.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast de Notificação (Substitui alert()) -->
+  <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-stone-900 border-2 border-amber-400 text-amber-200 text-xs sm:text-sm font-ui font-semibold shadow-2xl text-center">
+    Mensagem
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DO ORGANIZADOR (PERSONALIZE AQUI ANTES DE SUBIR NO GITHUB)
+    // =========================================================================
+    const CONFIG = {
+      // Senha para destrancar o botão "Registro Geral" (use a mesma no Google Apps Script)
+      SENHA_ADMIN: "DRAGONFYRE2026",
+
+      // URL do seu Web App do Google Apps Script (conectada à planilha Registro Dragonfyre)
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzTx-Hxab8k0JeCFmMcF6rmQSg7Y9QIWQTxg2Jwk43Mzp0HkFyWcQ7nXUwfrXdaEfzSCA/exec",
+
+      // Opcional: cole sua chave Pix (CPF, e-mail, celular ou aleatória) para exibir na Página 5.
+      // Se deixar vazio "", aparece um aviso dizendo que a chave será enviada no grupo/Discord.
+      CHAVE_PIX: ""
+    };
+
+    // =========================================================================
+    // ESTADO DA APLICAÇÃO
+    // =========================================================================
+    const TOTAL_PAGES = 6;
+    const PAGE_TITLES = [
+      "O Chamado das Casas",
+      "O Mundo de Dragonfyre",
+      "A Crônica das 4 Semanas",
+      "Requisitos de Sistema",
+      "O Tributo Real",
+      "O Juramento Real"
+    ];
+    const LOCAL_STORAGE_KEY = "dragonfyre_guerra_casas_rsvps_v2";
+
+    let currentPage = 1;
+    let isMuted = false;
+    let isAdminUnlocked = false;
+    let rsvps = [];
+    let lastReceiptText = "";
+
+    // =========================================================================
+    // UTILITÁRIOS (TOAST, ESCAPE HTML, CLIPBOARD)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function copyTextToClipboard(text, successMsg = "Copiado para a área de transferência!") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Não foi possível copiar automaticamente.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // WEB AUDIO API: SONS SINTETIZADOS (PERGAMINHO E LEVEL UP)
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playPageTurnSound() {
+      if (isMuted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const duration = 0.15;
+        const buffer = ctx.createBuffer(1, ctx.sampleRate * duration, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.sin((i / data.length) * Math.PI) * 0.2;
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1400, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(600, ctx.currentTime + duration);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.32, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start();
+      } catch (e) {}
+    }
+
+    function playSealSound() {
+      if (isMuted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const start = ctx.currentTime + idx * 0.085;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.18, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.35);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // CANVAS DE PARTÍCULAS DOURADAS
+    // =========================================================================
+    function initEmberCanvas() {
+      const canvas = document.getElementById("ember-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      for (let i = 0; i < 40; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.2 + 0.8,
+          vy: -(Math.random() * 0.45 + 0.15),
+          vx: (Math.random() - 0.5) * 0.3,
+          alpha: Math.random() * 0.6 + 0.2,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.phase) * 0.15;
+          p.phase += 0.02;
+          if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+
+          const glow = 0.45 + 0.55 * Math.sin(p.phase * 1.5);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(250, 204, 21, ${p.alpha * glow})`;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = "#f59e0b";
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO DO LIVRO (1 PÁGINA INTEIRA POR VEZ, 1 A 6)
+    // =========================================================================
+    function renderCurrentPage() {
+      document.querySelectorAll(".book-page").forEach((el) => {
+        const pNum = parseInt(el.dataset.page, 10);
+        if (pNum === currentPage) {
+          el.classList.remove("hidden");
+          el.classList.add("page-animate");
+        } else {
+          el.classList.add("hidden");
+          el.classList.remove("page-animate");
+        }
+      });
+
+      document.getElementById("page-counter-label").textContent = `Página ${currentPage} de ${TOTAL_PAGES}`;
+      document.getElementById("bottom-page-title").textContent = PAGE_TITLES[currentPage - 1];
+
+      // Atualiza estado dos botões Anterior / Próxima (laterais e inferiores)
+      const isFirst = currentPage <= 1;
+      const isLast = currentPage >= TOTAL_PAGES;
+      document.getElementById("btn-prev-side").disabled = isFirst;
+      document.getElementById("btn-prev-bottom").disabled = isFirst;
+      document.getElementById("btn-next-side").disabled = isLast;
+      document.getElementById("btn-next-bottom").disabled = isLast;
+
+      // Atualiza pontos clicáveis
+      document.querySelectorAll(".page-dot").forEach((dot) => {
+        const jump = parseInt(dot.dataset.jump, 10);
+        if (jump === currentPage) {
+          dot.className = "page-dot w-6 h-3 rounded-full bg-amber-700 border border-amber-950 transition-all cursor-pointer";
+        } else {
+          dot.className = "page-dot w-3 h-3 rounded-full bg-amber-900/25 hover:bg-amber-700/60 border border-amber-900/40 transition-all cursor-pointer";
+        }
+      });
+    }
+
+    function goToPage(pageNum) {
+      const target = Math.max(1, Math.min(TOTAL_PAGES, pageNum));
+      if (target !== currentPage) {
+        currentPage = target;
+        playPageTurnSound();
+        renderCurrentPage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // =========================================================================
+    // BLOCO DE CHAVE PIX (PÁGINA 5)
+    // =========================================================================
+    function renderPixBlock() {
+      const container = document.getElementById("pix-container");
+      const pix = (CONFIG.CHAVE_PIX || "").trim();
+      if (pix) {
+        container.innerHTML = `
+          <div class="font-pixel text-[10px] text-amber-900 uppercase mb-1.5">Chave Pix Oficial do Servidor</div>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
+            <code class="px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-700/40 text-amber-950 font-bold break-all">${escapeHtml(pix)}</code>
+            <button id="btn-copy-pix" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-800 hover:bg-amber-700 text-amber-50 text-xs font-pixel cursor-pointer transition">
+              COPIAR PIX
+            </button>
+          </div>
+        `;
+        document.getElementById("btn-copy-pix").addEventListener("click", () => {
+          copyTextToClipboard(pix, "Chave Pix copiada!");
+        });
+      } else {
+        container.innerHTML = `
+          <p class="font-parchment text-base text-amber-950">
+            &#128220; A <strong>chave Pix</strong> para o Tributo Real será enviada diretamente no grupo do WhatsApp / Discord assim que você selar o seu juramento na próxima página.
+          </p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // CAMADA DE DADOS: GOOGLE APPS SCRIPT (ONLINE) OU LOCALSTORAGE (TESTE)
+    // =========================================================================
+    function isOnlineMode() {
+      return Boolean(CONFIG.APPS_SCRIPT_URL && CONFIG.APPS_SCRIPT_URL.trim().startsWith("http"));
+    }
+
+    function loadLocalData() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalData(list) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    async function fetchRsvps() {
+      if (isOnlineMode()) {
+        try {
+          const res = await fetch(CONFIG.APPS_SCRIPT_URL.trim(), { method: "GET", redirect: "follow" });
+          const json = await res.json();
+          if (json && json.ok && Array.isArray(json.data)) {
+            rsvps = json.data;
+          }
+        } catch (err) {
+          console.error("Erro ao buscar dados do Google Sheets:", err);
+        }
+      } else {
+        rsvps = loadLocalData();
+      }
+      renderCountersAndAdmin();
+    }
+
+    async function postToAppsScript(payload) {
+      // Usa text/plain para evitar preflight CORS no Google Apps Script a partir do GitHub Pages
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL.trim(), {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DE CONTADORES E PAINEL ADMINISTRATIVO
+    // =========================================================================
+    function renderCountersAndAdmin() {
+      const total = rsvps.length;
+      const paid = rsvps.filter((r) => r.pago).length;
+      const pending = total - paid;
+      const money = paid * 15;
+
+      // Contador dinâmico na Página 5 e no botão do topo (sem limite)
+      document.getElementById("live-confirmed-count").textContent = total;
+      const badgeEl = document.getElementById("admin-badge-count");
+      if (badgeEl) badgeEl.textContent = total;
+
+      // Cards do Painel Admin
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-paid").textContent = paid;
+      document.getElementById("stat-pending").textContent = pending;
+      document.getElementById("stat-money").textContent = `R$ ${money}`;
+
+      // Banner de modo local
+      const localBanner = document.getElementById("local-mode-banner");
+      if (isOnlineMode()) localBanner.classList.add("hidden");
+      else localBanner.classList.remove("hidden");
+
+      // Lista de guerreiros no Painel Admin
+      const listEl = document.getElementById("admin-list-container");
+      if (total === 0) {
+        listEl.innerHTML = `<div class="text-center text-stone-400 text-sm py-10">Nenhum guerreiro selou o juramento ainda.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = rsvps.map((item) => `
+        <div class="rounded-xl bg-stone-800/80 border ${item.pago ? "border-emerald-500/60" : "border-amber-700/40"} p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 text-xs font-ui">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-medieval text-base font-bold text-amber-300">${escapeHtml(item.nome)}</span>
+              <span class="px-2 py-0.5 rounded bg-stone-900 border border-amber-700/50 text-amber-200 font-pixel text-[10px]">${escapeHtml(item.nick)}</span>
+              ${item.pago
+                ? '<span class="px-2 py-0.5 rounded bg-emerald-600/30 border border-emerald-500 text-emerald-300 font-semibold text-[10px]">&#10003; Tributo Pago</span>'
+                : '<span class="px-2 py-0.5 rounded bg-orange-600/20 border border-orange-500/50 text-orange-300 font-semibold text-[10px]">Pendente</span>'}
+            </div>
+            <div class="text-stone-300">
+              <strong>Contato:</strong> ${escapeHtml(item.contato)} &nbsp;|&nbsp;
+              <strong>Casa:</strong> ${escapeHtml(item.casa)}
+            </div>
+            <div class="text-[11px] text-stone-400">
+              Código: ${escapeHtml(item.id)} &nbsp;•&nbsp; ${escapeHtml(item.data || "")}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-action="togglePaid" data-id="${escapeHtml(item.id)}"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${item.pago ? "bg-stone-700 hover:bg-stone-600 text-stone-200" : "bg-emerald-700 hover:bg-emerald-600 text-white"}">
+              ${item.pago ? "Marcar Pendente" : "Marcar Pago (R$ 15)"}
+            </button>
+            <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}"
+              class="px-2.5 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-800 border border-red-700/60 text-red-200 text-xs transition cursor-pointer" title="Remover guerreiro">
+              &#128465;
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // ENVIO DO FORMULÁRIO DE JURAMENTO (PÁGINA 6)
+    // =========================================================================
+    async function handleOathSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById("form-error-msg");
+      errEl.classList.add("hidden");
+
+      const nome = document.getElementById("input-name").value.trim();
+      const nick = document.getElementById("input-nick").value.trim();
+      const contato = document.getElementById("input-contact").value.trim();
+      const pref = document.getElementById("input-house-pref").value;
+      const obs = document.getElementById("input-house-note").value.trim();
+      const okPresence = document.getElementById("check-presence").checked;
+      const okFee = document.getElementById("check-fee").checked;
+
+      if (!nome || !nick || !contato || !okPresence || !okFee) {
+        errEl.textContent = "Preencha todos os campos obrigatórios e marque os dois juramentos.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const btn = document.getElementById("btn-submit-oath");
+      btn.disabled = true;
+      btn.textContent = "SELANDO JURAMENTO...";
+
+      const id = String(Date.now());
+      const code = "DF-" + id.slice(-4);
+      const casaCompleta = obs ? `${pref} (${obs})` : pref;
+      const dataStr = new Date().toLocaleString("pt-BR");
+
+      const newRecord = {
+        id,
+        nome,
+        nick,
+        contato,
+        casa: casaCompleta,
+        pago: false,
+        data: dataStr
+      };
+
+      try {
+        if (isOnlineMode()) {
+          const resp = await postToAppsScript({ action: "add", ...newRecord });
+          if (!resp || !resp.ok) throw new Error("Falha ao gravar na planilha");
+          await fetchRsvps();
+        } else {
+          rsvps.unshift(newRecord);
+          saveLocalData(rsvps);
+          renderCountersAndAdmin();
+        }
+
+        playSealSound();
+
+        // Monta Pergaminho Selado + Comprovante
+        document.getElementById("sealed-code").textContent = `CÓDIGO DO JURAMENTO: ${code}`;
+        document.getElementById("sealed-summary").innerHTML = `
+          <div><strong>Guerreiro:</strong> ${escapeHtml(nome)}</div>
+          <div><strong>Nick Minecraft (Java):</strong> <span class="font-pixel text-xs">${escapeHtml(nick)}</span></div>
+          <div><strong>Contato:</strong> ${escapeHtml(contato)}</div>
+          <div><strong>Casa / Preferência:</strong> ${escapeHtml(casaCompleta)}</div>
+          <div class="text-emerald-800 font-semibold pt-1">&#9989; Presença (PC) e Tributo Real (R$ 15,00) confirmados!</div>
+        `;
+
+        lastReceiptText =
+          `⚔️ *JURAMENTO SELADO — DRAGONFYRE: GUERRA DAS CASAS*\n` +
+          `• Código: ${code}\n` +
+          `• Guerreiro: ${nome}\n` +
+          `• Nick Java: ${nick}\n` +
+          `• Casa: ${casaCompleta}\n` +
+          `• ✅ Presença confirmada (PC) + Tributo Real (R$ 15,00) confirmado!`;
+
+        document.getElementById("oath-form").classList.add("hidden");
+        document.getElementById("oath-sealed-view").classList.remove("hidden");
+        showToast("Juramento selado com sucesso!");
+      } catch (err) {
+        console.error(err);
+        errEl.textContent = "Não foi possível salvar agora. Verifique sua conexão e tente novamente.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "&#9876; SELAR JURAMENTO";
+      }
+    }
+
+    // =========================================================================
+    // AÇÕES DO PAINEL ADMINISTRATIVO
+    // =========================================================================
+    async function handleAdminAction(e) {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const item = rsvps.find((r) => String(r.id) === String(id));
+      if (!item) return;
+
+      btn.disabled = true;
+
+      try {
+        if (action === "togglePaid") {
+          const nextPaid = !item.pago;
+          if (isOnlineMode()) {
+            const resp = await postToAppsScript({
+              action: "togglePaid",
+              id: item.id,
+              pago: nextPaid,
+              senha: CONFIG.SENHA_ADMIN
+            });
+            if (!resp || !resp.ok) throw new Error("Erro ao atualizar");
+            await fetchRsvps();
+          } else {
+            item.pago = nextPaid;
+            saveLocalData(rsvps);
+            renderCountersAndAdmin();
+          }
+          showToast(nextPaid ? `Tributo de ${item.nome} marcado como PAGO!` : `Tributo de ${item.nome} marcado como pendente.`);
+        } else if (action === "delete") {
+          // Confirmação em dois cliques (evita window.confirm)
+          if (btn.dataset.confirm !== "true") {
+            btn.dataset.confirm = "true";
+            btn.textContent = "Confirmar?";
+            btn.classList.add("bg-red-700", "text-white", "font-semibold");
+            btn.disabled = false;
+            setTimeout(() => {
+              if (btn && btn.dataset.confirm === "true") {
+                btn.dataset.confirm = "false";
+                btn.innerHTML = "&#128465;";
+                btn.classList.remove("bg-red-700", "text-white", "font-semibold");
+              }
+            }, 3500);
+            return;
+          }
+
+          if (isOnlineMode()) {
+            const resp = await postToAppsScript({
+              action: "delete",
+              id: item.id,
+              senha: CONFIG.SENHA_ADMIN
+            });
+            if (!resp || !resp.ok) throw new Error("Erro ao remover");
+            await fetchRsvps();
+          } else {
+            rsvps = rsvps.filter((r) => String(r.id) !== String(id));
+            saveLocalData(rsvps);
+            renderCountersAndAdmin();
+          }
+          showToast(`Registro de ${item.nome} removido.`);
+        }
+      } catch (err) {
+        showToast("Erro ao comunicar com a planilha. Verifique a senha/URL.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function copyAdminList() {
+      if (rsvps.length === 0) {
+        showToast("Nenhum guerreiro registrado ainda.");
+        return;
+      }
+      const lines = [`👑 *REGISTRO GERAL — DRAGONFYRE: GUERRA DAS CASAS (${rsvps.length} confirmados)*`, ""];
+      rsvps.forEach((r, i) => {
+        const status = r.pago ? "✅ PAGO" : "⏳ Pendente";
+        lines.push(`${i + 1}. *${r.nome}* (${r.nick}) — ${r.casa} | ${r.contato} | R$ 15: ${status}`);
+      });
+      copyTextToClipboard(lines.join("\n"), "Lista copiada para WhatsApp/Discord!");
+    }
+
+    function exportAdminCSV() {
+      if (rsvps.length === 0) {
+        showToast("Nenhum registro para exportar.");
+        return;
+      }
+      const headers = ["Código", "Nome", "Nick Minecraft", "Contato", "Casa", "Tributo Pago", "Data"];
+      const rows = rsvps.map((r) => [
+        r.id, r.nome, r.nick, r.contato, r.casa, r.pago ? "Sim" : "Não", r.data || ""
+      ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","));
+
+      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "registro_geral_dragonfyre.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV exportado com sucesso!");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS E INICIALIZAÇÃO
+    // =========================================================================
+    document.getElementById("btn-open-book").addEventListener("click", () => {
+      playPageTurnSound();
+      document.getElementById("closed-book-view").classList.add("hidden");
+      document.getElementById("open-book-view").classList.remove("hidden");
+      document.getElementById("btn-back-cover").classList.remove("hidden");
+      document.getElementById("btn-back-cover").classList.add("inline-flex");
+      currentPage = 1;
+      renderCurrentPage();
+    });
+
+    document.getElementById("btn-back-cover").addEventListener("click", () => {
+      playPageTurnSound();
+      document.getElementById("open-book-view").classList.add("hidden");
+      document.getElementById("closed-book-view").classList.remove("hidden");
+      document.getElementById("btn-back-cover").classList.add("hidden");
+      document.getElementById("btn-back-cover").classList.remove("inline-flex");
+    });
+
+    document.getElementById("btn-mute").addEventListener("click", () => {
+      isMuted = !isMuted;
+      document.getElementById("mute-icon").innerHTML = isMuted ? "&#128263;" : "&#128266;";
+      document.getElementById("mute-label").textContent = isMuted ? "Som: Mudo" : "Som: Ligado";
+    });
+
+    // Navegação (Setas laterais, inferiores, pontos e botão CTA da Página 5)
+    document.getElementById("btn-prev-side").addEventListener("click", () => goToPage(currentPage - 1));
+    document.getElementById("btn-next-side").addEventListener("click", () => goToPage(currentPage + 1));
+    document.getElementById("btn-prev-bottom").addEventListener("click", () => goToPage(currentPage - 1));
+    document.getElementById("btn-next-bottom").addEventListener("click", () => goToPage(currentPage + 1));
+    document.getElementById("btn-go-oath").addEventListener("click", () => goToPage(6));
+
+    document.querySelectorAll(".page-dot").forEach((dot) => {
+      dot.addEventListener("click", () => goToPage(parseInt(dot.dataset.jump, 10)));
+    });
+
+    // Teclado (desativado enquanto digita em inputs/selects)
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("open-book-view").classList.contains("hidden")) return;
+      if (!document.getElementById("admin-modal").classList.contains("hidden")) return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.key === "ArrowRight") goToPage(currentPage + 1);
+      if (e.key === "ArrowLeft") goToPage(currentPage - 1);
+    });
+
+    // Formulário
+    document.getElementById("oath-form").addEventListener("submit", handleOathSubmit);
+    document.getElementById("btn-copy-receipt").addEventListener("click", () => {
+      copyTextToClipboard(lastReceiptText, "Comprovante copiado!");
+    });
+    document.getElementById("btn-back-to-start").addEventListener("click", () => goToPage(1));
+    document.getElementById("btn-new-oath").addEventListener("click", () => {
+      document.getElementById("oath-form").reset();
+      document.getElementById("oath-sealed-view").classList.add("hidden");
+      document.getElementById("oath-form").classList.remove("hidden");
+    });
+
+    // Modal Admin (Senha + Painel)
+    function updateAdminModalView() {
+      const lockEl = document.getElementById("admin-lock-screen");
+      const dashEl = document.getElementById("admin-dashboard");
+      if (isAdminUnlocked) {
+        lockEl.classList.add("hidden");
+        dashEl.classList.remove("hidden");
+        fetchRsvps();
+      } else {
+        dashEl.classList.add("hidden");
+        lockEl.classList.remove("hidden");
+        document.getElementById("admin-password-input").value = "";
+        document.getElementById("admin-login-error").classList.add("hidden");
+      }
+    }
+
+    document.getElementById("btn-open-admin").addEventListener("click", () => {
+      document.getElementById("admin-modal").classList.remove("hidden");
+      updateAdminModalView();
+    });
+    document.getElementById("btn-close-admin").addEventListener("click", () => {
+      document.getElementById("admin-modal").classList.add("hidden");
+    });
+    document.getElementById("admin-modal").addEventListener("click", (e) => {
+      if (e.target.id === "admin-modal") document.getElementById("admin-modal").classList.add("hidden");
+    });
+
+    document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = document.getElementById("admin-password-input").value;
+      if (entered === CONFIG.SENHA_ADMIN) {
+        isAdminUnlocked = true;
+        updateAdminModalView();
+        showToast("Painel destrancado!");
+      } else {
+        document.getElementById("admin-login-error").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("btn-lock-admin").addEventListener("click", () => {
+      isAdminUnlocked = false;
+      updateAdminModalView();
+      showToast("Painel trancado.");
+    });
+
+    document.getElementById("btn-admin-refresh").addEventListener("click", async () => {
+      await fetchRsvps();
+      showToast("Registros atualizados!");
+    });
+    document.getElementById("admin-list-container").addEventListener("click", handleAdminAction);
+    document.getElementById("btn-copy-all-list").addEventListener("click", copyAdminList);
+    document.getElementById("btn-export-csv").addEventListener("click", exportAdminCSV);
+
+    // Inicialização no carregamento da página
+    window.onload = function () {
+      initEmberCanvas();
+      renderPixBlock();
+      fetchRsvps();
+    };
+  </script>
+</body>
+</html>
